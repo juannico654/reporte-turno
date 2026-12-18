@@ -1,0 +1,16 @@
+{
+  "nombre": "",
+  "cedula": "",
+  "cargo": "Aprendiz",
+  "fecha": "Hoy",
+  "gerencia": "Gerente De Tecnologia",
+  "reporta_a": "Jefe De Aseguramiento De Calidad De Software",
+  "equipo": "Equipo Administrativo",
+  "laborando": "Presencial",
+  "lugar": "Sede Administrativa",
+  "sede": "Sede administrativa Bogota",
+  "horario": "Automatico segun el dia",
+  "grupo": "100% Presencial - Presencial todos los dias",
+  "novedad": "No",
+  "email": ""
+}

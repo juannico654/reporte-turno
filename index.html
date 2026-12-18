@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>Autorrelleno de formulario</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1e1f21;
+      background: #f6f7f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 20px;
+      display: grid;
+      place-items: start center;
+    }
+
+    main {
+      width: min(100%, 760px);
+      padding: 32px;
+      border: 1px solid #e6e8eb;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 16px 48px rgb(25 35 45 / 8%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #62676d;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #34373a;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #d6d8dc;
+      border-radius: 8px;
+      background: #fff;
+      padding: 9px 12px;
+      color: #1e1f21;
+      font: inherit;
+    }
+
+    input:focus, select:focus {
+      border-color: #4075cf;
+      outline: 3px solid rgb(64 117 207 / 14%);
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 18px;
+      background: #e8e9eb;
+      color: #242628;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: #3469c1;
+      color: #fff;
+    }
+
+    #status {
+      grid-column: 1 / -1;
+      min-height: 22px;
+      margin: 0;
+      color: #62676d;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      color: #62676d;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 16px 12px; }
+      main { padding: 22px 16px; }
+      form { grid-template-columns: 1fr; }
+      .actions, #status { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Datos del formulario</h1>
+    <p class="intro">Edita la información antes de abrir Asana. El botón no envía el formulario.</p>
+
+    <form id="dataForm">
+      <label>Nombre del trabajador
+        <input name="nombre" required>
+      </label>
+      <label>Número de cedula
+        <input name="cedula" inputmode="numeric" required>
+      </label>
+      <label>Escriba su cargo
+        <input name="cargo" required>
+      </label>
+      <label>Direccion de email
+        <input name="email" type="email" required>
+      </label>
+      <label>Gerencia o Direccion
+        <select name="gerencia">
+          <option>Agente Especial</option>
+          <option>Gerente Comercial</option>
+          <option>Gerente De Logistica Y Abastecimiento</option>
+          <option>Gerente De Ventas</option>
+          <option>Gerente De Tecnologia</option>
+          <option>Gerente De Auditoria Pdv</option>
+          <option>Gerente De Infraestructura</option>
+          <option>Gerente Administrativo</option>
+          <option>Gerente De Planeacion Y Servicoop</option>
+          <option>Gerente Financiero</option>
+          <option>Gerente De Auditoria De Procesos</option>
+          <option>Gerente De Talento Humano</option>
+          <option>Director De Mercadeo</option>
+          <option>Director Juridico Nacional</option>
+          <option>Director De Seguridad Y Riesgos</option>
+        </select>
+      </label>
+      <label>Reporta a
+        <select name="reporta_a">
+          <option>Jefe De Aseguramiento De Calidad De Software</option>
+        </select>
+      </label>
+      <label>Equipo de trabajo
+        <select name="equipo">
+          <option>Equipo Administrativo</option>
+          <option>Equipo de Soporte Tecnológico</option>
+          <option>Equipo de Centro de Contactos</option>
+        </select>
+      </label>
+      <label>Como está laborando
+        <select name="laborando">
+          <option>Presencial</option>
+          <option>Teletrabajo</option>
+        </select>
+      </label>
+      <label>Lugar de trabajo
+        <select name="lugar">
+          <option>Sede Administrativa</option>
+          <option>Punto de Venta</option>
+          <option>Direccion de zona</option>
+          <option>Otro lugar presencial</option>
+        </select>
+      </label>
+      <label>Sede administrativa
+        <select name="sede">
+          <option>Sede administrativa Barranquilla</option>
+          <option>Sede administrativa Bogota</option>
+          <option>Sede administrativa Bucaramanga</option>
+          <option>Sede administrativa Cali</option>
+        </select>
+      </label>
+      <label>Horario laboral
+        <select name="horario">
+          <option>Automatico segun el dia</option>
+          <option>6:30 a.m a 4:00 p.m - 1 hora de almuerzo</option>
+          <option>6:30 a.m a 3:30 p.m - 1 hora de almuerzo (Viernes)</option>
+          <option>7:00 a.m a 4:30 p.m - 1 hora de almuerzo</option>
+          <option>7:30 a.m a 5:00 p.m - 1 hora de almuerzo</option>
+          <option>8:00 a.m a 5:30 p.m - 1 hora de almuerzo</option>
+        </select>
+      </label>
+      <label>Grupo de trabajo
+        <select name="grupo">
+          <option>Grupo A - Presencial: Lun, Mar y Jue / Teletrabajo: Mié y Vie</option>
+          <option>Grupo B - Presencial: Lun, Mié y Jue / Teletrabajo: Mar y Vie</option>
+          <option>Grupo C - Presencial: Mar, Mié y Vie / Teletrabajo: Lun y Jue</option>
+          <option>100% Presencial - Presencial todos los días</option>
+          <option>100% Teletrabajo Autónomo - Teletrabajo todos los días </option>
+        </select>
+      </label>
+      <label>Desea reportar novedad
+        <select name="novedad">
+          <option>No</option>
+          <option>Si</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="button" id="saveButton">Guardar cambios</button>
+        <button type="button" class="primary" id="runButton">Abrir y rellenar Asana</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    <p class="note">Fecha y hora: se capturan automáticamente al ejecutar el BAT. No usa Selenium ni hace clic en Submit.</p>
+    <p class="note">Inicio automático diario: la tarea “ReporteTurno-Autorrelleno” se ejecuta al iniciar sesión y permite una ejecución exitosa por día.</p>
+  </main>
+
+  <script>
+    const form = document.querySelector("#dataForm");
+    const status = document.querySelector("#status");
+
+    function formValues() {
+      return Object.fromEntries(new FormData(form).entries());
+    }
+
+    async function loadConfig() {
+      try {
+        const response = await fetch("/config");
+        const config = await response.json();
+        for (const [name, value] of Object.entries(config)) {
+          const field = form.elements[name];
+          if (field) field.value = value;
+        }
+      } catch {
+        status.textContent = "No se pudo cargar la configuracion.";
+      }
+    }
+
+    async function saveConfig() {
+      const response = await fetch("/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formValues()),
+      });
+      if (!response.ok) throw new Error("No se pudieron guardar los datos.");
+      status.textContent = "Datos guardados.";
+    }
+
+    document.querySelector("#saveButton").addEventListener("click", async () => {
+      try {
+        await saveConfig();
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+
+    document.querySelector("#runButton").addEventListener("click", async () => {
+      try {
+        await saveConfig();
+        const response = await fetch("/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formValues()),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "No se pudo iniciar Playwright.");
+        status.textContent = "Asana abierto y formulario rellenado.";
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+
+    loadConfig();
+  </script>
+</body>
+</html>
